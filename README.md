@@ -14,6 +14,8 @@ Entrants build a program that writes one line, at most 199 characters, of the re
 
 The cat is IT support: it files and closes a ticket on its human's life choices. The joke runs on a behaviour only a cat would claim — sitting on the keyboard — as the mechanism for "rebooting" the human's life, and the punch lands in the ticket's verdict, where feline disdain ("unfortunately") overrules the fix. One line, three beats: ticket closed, cat's intervention, verdict.
 
+Before writing `/output/entry.txt`, the program self-checks the line against the bounty gate: non-empty, not only white space, a single line with no newline, and 1 to 199 characters. The line is 130 characters.
+
 ## Run it
 
 ```sh

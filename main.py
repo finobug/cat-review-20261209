@@ -13,7 +13,20 @@ LINE = (
 )
 
 
+def self_check(line):
+    """Check the line against the bounty gate before writing it out.
+
+    Gate: /output/entry.txt must be UTF-8 text of 1 to 199 characters,
+    not only white space, on a single line.
+    """
+    assert line, "line must not be empty"
+    assert line.strip(), "line must not be only white space"
+    assert "\n" not in line and "\r" not in line, "line must be a single line"
+    assert 1 <= len(line) <= 199, "line must be 1 to 199 characters"
+
+
 def main():
+    self_check(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
