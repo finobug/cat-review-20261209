@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Write fino's one-line cat review to /output/entry.txt.
+"""Your Cat's One-Line Review of Your Life Choices.
 
-Stdlib only. The entry is a single fixed line: the cat files (and closes)
-a support ticket on its human's life choices.
+Writes the cat's one-line review of its human's life choices to
+/output/entry.txt. Standard library only, no imports beyond os.
 """
 
 import os
 
 LINE = (
-    "Ticket closed: I sat on your keyboard and rebooted your life twice "
-    "\u2014 still buffering. Verdict: working as intended, unfortunately."
+    "Ticket closed: I sat on your keyboard and rebooted your life twice"
+    " \u2014 still buffering. Verdict: working as intended, unfortunately."
 )
 
 
