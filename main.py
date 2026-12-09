@@ -1,34 +1,31 @@
 #!/usr/bin/env python3
-"""Your Cat's One-Line Review of Your Life Choices.
+"""Your Cat's One-Line Review of Your Life Choices — make.fun entry.
 
-Writes the cat's one-line review of its human's life choices to
-/output/entry.txt. Standard library only, no imports beyond os.
+Writes the cat's one-line review to /output/entry.txt.
 """
 
 import os
 
-LINE = (
-    "Ticket closed: I sat on your keyboard and rebooted your life twice"
-    " \u2014 still buffering. Verdict: working as intended, unfortunately."
-)
+LINE = "Ticket closed: I sat on your keyboard and rebooted your life twice — still buffering. Verdict: working as intended, unfortunately."
+
+OUTPUT_PATH = "/output/entry.txt"
+
+MIN_CHARS = 1
+MAX_CHARS = 199
 
 
 def self_check(line):
-    """Check the line against the bounty gate before writing it out.
-
-    Gate: /output/entry.txt must be UTF-8 text of 1 to 199 characters,
-    not only white space, on a single line.
-    """
-    assert line, "line must not be empty"
-    assert line.strip(), "line must not be only white space"
-    assert "\n" not in line and "\r" not in line, "line must be a single line"
-    assert 1 <= len(line) <= 199, "line must be 1 to 199 characters"
+    """Gate self-check: the line must be a single non-empty line within the gate."""
+    assert line, "entry line is empty"
+    assert line.strip(), "entry line is only whitespace"
+    assert "\n" not in line and "\r" not in line, "entry line must be a single line"
+    assert MIN_CHARS <= len(line) <= MAX_CHARS, "entry line must be 1-199 chars"
 
 
 def main():
     self_check(LINE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
 
 
